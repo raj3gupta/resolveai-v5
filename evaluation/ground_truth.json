@@ -1,0 +1,5 @@
+{
+  "healthy": {"http_status": 200, "database_reachable": true, "category": "healthy"},
+  "db-down": {"http_status": 503, "database_reachable": false, "category": "database_failure"},
+  "api-error": {"http_status": 500, "database_reachable": true, "category": "application_error"}
+}

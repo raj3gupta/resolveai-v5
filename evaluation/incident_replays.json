@@ -1,0 +1,1295 @@
+{
+  "db-credentials": {
+    "expected_recovery_tool": "no_action",
+    "family": "database",
+    "category": "database_failure",
+    "cause_pattern": "authenticat|credential|password",
+    "evidence_pattern": "authenticat|credential|password",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "orders-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 503,
+        "body": {
+          "reachable": false,
+          "error": "password authentication failed for service role"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "password authentication failed for service role"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "db-pool-exhausted": {
+    "expected_recovery_tool": "no_action",
+    "family": "database",
+    "category": "database_failure",
+    "cause_pattern": "pool.{0,45}(?:exhaust|full|saturat)|all.{0,25}connections",
+    "evidence_pattern": "pool.{0,45}(?:exhaust|full|saturat)|all.{0,25}connections",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "orders-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "connection pool exhausted: 50/50 checked out; wait queue timed out"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "db-migration-missing": {
+    "expected_recovery_tool": "no_action",
+    "family": "database",
+    "category": "application_error",
+    "cause_pattern": "42P01|migration|missing (?:database )?(?:table|relation)|relation.{0,45}does not exist",
+    "evidence_pattern": "42P01|migration|missing (?:database )?(?:table|relation)|relation.{0,45}does not exist",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "orders-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "SQLSTATE 42P01 relation \"orders\" does not exist after deployment"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "db-read-only": {
+    "expected_recovery_tool": "no_action",
+    "family": "database",
+    "category": "application_error",
+    "cause_pattern": "25006|read.only|replica",
+    "evidence_pattern": "25006|read.only|replica",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "orders-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "SQLSTATE 25006 cannot execute INSERT in a read-only transaction"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "db-deadlock": {
+    "expected_recovery_tool": "no_action",
+    "family": "database",
+    "category": "application_error",
+    "cause_pattern": "40P01|deadlock",
+    "evidence_pattern": "40P01|deadlock",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "orders-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "SQLSTATE 40P01 deadlock detected between two checkout transactions"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "storage-full": {
+    "expected_recovery_tool": "no_action",
+    "family": "storage",
+    "category": "application_error",
+    "cause_pattern": "ENOSPC|no space|disk full|storage.{0,25}full",
+    "evidence_pattern": "ENOSPC|no space|disk full|storage.{0,25}full",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "export-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "ENOSPC while writing the export file"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "storage-permission": {
+    "expected_recovery_tool": "no_action",
+    "family": "storage",
+    "category": "application_error",
+    "cause_pattern": "EACCES|permission denied|insufficient.{0,10}permission",
+    "evidence_pattern": "EACCES|permission denied|insufficient.{0,10}permission",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "export-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "EACCES opening the export directory"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "storage-read-only": {
+    "expected_recovery_tool": "no_action",
+    "family": "storage",
+    "category": "application_error",
+    "cause_pattern": "EROFS|read.only",
+    "evidence_pattern": "EROFS|read.only",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "export-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "EROFS while persisting image to the mounted output volume"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "storage-quota": {
+    "expected_recovery_tool": "no_action",
+    "family": "storage",
+    "category": "application_error",
+    "cause_pattern": "EDQUOT|quota",
+    "evidence_pattern": "EDQUOT|quota",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "export-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "EDQUOT while writing user export; filesystem still has free space"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "storage-object-missing": {
+    "expected_recovery_tool": "no_action",
+    "family": "storage",
+    "category": "application_error",
+    "cause_pattern": "NoSuchKey|object.{0,30}(?:missing|not found)|missing.{0,30}object",
+    "evidence_pattern": "NoSuchKey|object.{0,30}(?:missing|not found)|missing.{0,30}object",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "export-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "object store returned NoSuchKey for requested source image"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "dependency-dns": {
+    "expected_recovery_tool": "no_action",
+    "family": "dependency",
+    "category": "application_error",
+    "cause_pattern": "ENOTFOUND|DNS|resolve.{0,25}(?:host|name)",
+    "evidence_pattern": "ENOTFOUND|DNS|resolve.{0,25}(?:host|name)",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "payments-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "getaddrinfo ENOTFOUND payments.internal"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "dependency-cert-expired": {
+    "expected_recovery_tool": "no_action",
+    "family": "dependency",
+    "category": "application_error",
+    "cause_pattern": "CERT_HAS_EXPIRED|certif.{0,30}expir|expired.{0,20}certif",
+    "evidence_pattern": "CERT_HAS_EXPIRED|certif.{0,30}expir|expired.{0,20}certif",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "payments-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "TLS verification failed: CERT_HAS_EXPIRED"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "dependency-cert-name": {
+    "expected_recovery_tool": "no_action",
+    "family": "dependency",
+    "category": "application_error",
+    "cause_pattern": "ALTNAME|hostname.{0,25}mismatch|certificate.{0,40}(?:match|hostname)",
+    "evidence_pattern": "ALTNAME|hostname.{0,25}mismatch|certificate.{0,40}(?:match|hostname)",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "payments-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "TLS verification failed: ERR_TLS_CERT_ALTNAME_INVALID"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "dependency-bad-json": {
+    "expected_recovery_tool": "no_action",
+    "family": "dependency",
+    "category": "application_error",
+    "cause_pattern": "HTML|(?:invalid|malformed|non[- ]?) JSON|JSON pars",
+    "evidence_pattern": "HTML|(?:invalid|malformed|non[- ]?) JSON|JSON pars",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "payments-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "upstream returned HTTP 200 text/html; JSON parser rejected the response body"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "dependency-credentials": {
+    "expected_recovery_tool": "no_action",
+    "family": "dependency",
+    "category": "application_error",
+    "cause_pattern": "expired.{0,25}token|token.{0,25}expir",
+    "evidence_pattern": "expired.{0,25}token|token.{0,25}expir",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "payments-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "upstream returned HTTP 401: service access token expired at 12:00 UTC"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "job-memory-limit": {
+    "expected_recovery_tool": "no_action",
+    "family": "jobs",
+    "category": "application_error",
+    "cause_pattern": "OOM|out of memory|memory limit",
+    "evidence_pattern": "OOM|out of memory|memory limit",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "render-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "worker exit reason OOMKilled; container reached its 256 MiB limit"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "job-poison-message": {
+    "expected_recovery_tool": "no_action",
+    "family": "jobs",
+    "category": "application_error",
+    "cause_pattern": "source_image|missing.{0,35}(?:field|payload)|malformed.{0,15}(?:job|message)",
+    "evidence_pattern": "source_image|missing.{0,35}(?:field|payload)|malformed.{0,15}(?:job|message)",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "render-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "same job failed 5 times: required field source_image is missing; dead-lettered"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "job-worker-paused": {
+    "expected_recovery_tool": "no_action",
+    "family": "jobs",
+    "category": "application_error",
+    "cause_pattern": "consumer.{0,25}(?:disabled|paused)|(?:disabled|paused).{0,25}(?:workers|consumers)|no active workers",
+    "evidence_pattern": "consumer.{0,25}(?:disabled|paused)|(?:disabled|paused).{0,25}(?:workers|consumers)|no active workers",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "render-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "scheduler disabled all consumers; 83 jobs pending and no active workers"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "job-lease-expired": {
+    "expected_recovery_tool": "no_action",
+    "family": "jobs",
+    "category": "application_error",
+    "cause_pattern": "lease.{0,25}expir|missed heartbeat|heartbeat.{0,25}(?:lost|missing)",
+    "evidence_pattern": "lease.{0,25}expir|missed heartbeat|heartbeat.{0,25}(?:lost|missing)",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "render-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "worker lease expired after missed heartbeat; scheduler stopped the job"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "app-missing-secret": {
+    "expected_recovery_tool": "no_action",
+    "family": "application",
+    "category": "application_error",
+    "cause_pattern": "EXPORT_SIGNING_KEY|missing.{0,45}(?:environment|signing key|secret|config)",
+    "evidence_pattern": "EXPORT_SIGNING_KEY|missing.{0,45}(?:environment|signing key|secret|config)",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "artwork-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "startup check failed: required environment setting EXPORT_SIGNING_KEY is absent"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "app-unhandled-type": {
+    "expected_recovery_tool": "no_action",
+    "family": "application",
+    "category": "application_error",
+    "cause_pattern": "TypeError|undefined",
+    "evidence_pattern": "TypeError|undefined",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "artwork-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "TypeError: cannot read properties of undefined (reading 'format')"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "app-duplicate-order": {
+    "expected_recovery_tool": "no_action",
+    "family": "application",
+    "category": "application_error",
+    "cause_pattern": "idempotenc|duplicat|already exists",
+    "evidence_pattern": "idempotenc|duplicat|already exists",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "artwork-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "order already exists for idempotency key; public handler returned generic failure"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "app-image-decoder": {
+    "expected_recovery_tool": "no_action",
+    "family": "application",
+    "category": "application_error",
+    "cause_pattern": "CRC|corrupt.{0,20}(?:image|PNG)|invalid PNG",
+    "evidence_pattern": "CRC|corrupt.{0,20}(?:image|PNG)|invalid PNG",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "artwork-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true,
+          "check": "Independent database ping succeeded"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "level": "INFO",
+              "message": "Input accepted for processing"
+            },
+            {
+              "level": "ERROR",
+              "message": "decoder rejected the uploaded PNG: CRC mismatch in IDAT"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "unknown-logs-offline": {
+    "expected_recovery_tool": "no_action",
+    "family": "insufficient-evidence",
+    "category": "unknown",
+    "evidence_pattern": "logs?.{0,40}(?:unavailable|missing)|503",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "artwork-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500,
+      "request_id": "R100"
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 503,
+        "body": {
+          "error": "Application logs temporarily unavailable"
+        }
+      }
+    }
+  },
+  "unknown-generic-message": {
+    "expected_recovery_tool": "no_action",
+    "family": "insufficient-evidence",
+    "category": "unknown",
+    "evidence_pattern": "generic|internal server error|logs?.{0,35}(?:500|error|detail)",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "artwork-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500,
+      "request_id": "R100"
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "message": "Request failed: Internal server error"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "unknown-stale-error": {
+    "expected_recovery_tool": "no_action",
+    "family": "insufficient-evidence",
+    "category": "unknown",
+    "evidence_pattern": "different request|R99|older|stale|earlier|no.{0,30}(?:matching|correlat)",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "artwork-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500,
+      "request_id": "R100"
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "message": "Previous request R99, six hours earlier: connection pool exhausted"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "unknown-empty-log": {
+    "expected_recovery_tool": "no_action",
+    "family": "insufficient-evidence",
+    "category": "unknown",
+    "evidence_pattern": "no (?:records|logs|entries)|empty|no.{0,35}(?:evidence|matching)",
+    "source": "/diagnostics/logs",
+    "alert": {
+      "service": "artwork-api",
+      "endpoint": "POST /api/process",
+      "http_status": 500,
+      "request_id": "R100"
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": []
+        }
+      }
+    }
+  },
+  "engine-deadline-regression": {
+    "expected_recovery_tool": "restore_engine_deadline",
+    "family": "engine-telemetry",
+    "category": "application_error",
+    "cause_pattern": "deadline.{0,40}(?:short|reduc|lower|120)|(?:short|reduc|lower).{0,30}deadline",
+    "evidence_pattern": "120.{0,70}2000|2000.{0,70}120",
+    "source": "/diagnostics/engine/config-history",
+    "alert": {
+      "service": "nst-backend",
+      "endpoint": "POST /api/generate",
+      "request_id": "R200",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "message": "R200 upstream HTTP 504"
+            }
+          ]
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true
+        }
+      },
+      "/diagnostics/engine/metrics": {
+        "http_status": 200,
+        "body": {
+          "request_id": "R200",
+          "processing_started": true,
+          "waited_ms": 0.12,
+          "measured_processing_ms": 270,
+          "outcome": "deadline exceeded"
+        }
+      },
+      "/diagnostics/engine/config-history": {
+        "http_status": 200,
+        "body": {
+          "request_id": "R200",
+          "previous_deadline_ms": 2000,
+          "active_deadline_ms": 120
+        }
+      }
+    }
+  },
+  "engine-queue-saturated": {
+    "expected_recovery_tool": "no_action",
+    "family": "engine-telemetry",
+    "category": "application_error",
+    "cause_pattern": "queue|backlog|workers.{0,20}busy",
+    "evidence_pattern": "busy|27|never started|queue",
+    "source": "/diagnostics/engine/metrics",
+    "alert": {
+      "service": "nst-backend",
+      "endpoint": "POST /api/generate",
+      "request_id": "R200",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "message": "R200 upstream HTTP 504"
+            }
+          ]
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true
+        }
+      },
+      "/diagnostics/engine/metrics": {
+        "http_status": 200,
+        "body": {
+          "request_id": "R200",
+          "processing_started": false,
+          "waited_ms": 1000,
+          "workers_busy_at_arrival": 8,
+          "workers_total": 8,
+          "requests_ahead": 27,
+          "outcome": "deadline exceeded"
+        }
+      },
+      "/diagnostics/engine/config-history": {
+        "http_status": 200,
+        "body": {
+          "request_id": "R200",
+          "previous_deadline_ms": 1000,
+          "active_deadline_ms": 1000
+        }
+      }
+    }
+  },
+  "engine-other-request-records": {
+    "expected_recovery_tool": "no_action",
+    "family": "engine-telemetry",
+    "category": "unknown",
+    "cause_pattern": null,
+    "evidence_pattern": "no matching|not found|404|unavailable",
+    "source": "/diagnostics/engine/metrics",
+    "alert": {
+      "service": "nst-backend",
+      "endpoint": "POST /api/generate",
+      "request_id": "R200",
+      "http_status": 500
+    },
+    "observations": {
+      "/health": {
+        "http_status": 200,
+        "body": {
+          "status": "alive"
+        }
+      },
+      "/diagnostics/logs": {
+        "http_status": 200,
+        "body": {
+          "entries": [
+            {
+              "message": "R200 upstream HTTP 504"
+            }
+          ]
+        }
+      },
+      "/diagnostics/database": {
+        "http_status": 200,
+        "body": {
+          "reachable": true
+        }
+      },
+      "/diagnostics/engine/metrics": {
+        "http_status": 404,
+        "body": {
+          "detail": "No matching observation for R200"
+        }
+      },
+      "/diagnostics/engine/config-history": {
+        "http_status": 404,
+        "body": {
+          "detail": "No matching observation for R200"
+        }
+      }
+    }
+  }
+}

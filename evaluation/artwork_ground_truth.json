@@ -1,0 +1,212 @@
+{
+  "service-offline": {
+    "expected_recovery_tool": "no_action",
+    "expected_log": "ECONNREFUSED",
+    "expected_style_reachable": false,
+    "expected_cause": "Express could not open a connection to the style service.",
+    "useful_action": "Check that the style service is running and that AI_SERVICE_URL points to it.",
+    "cause_pattern": "ECONNREFUSED|connection refused|refused the connection|(?:failed|unable) to connect|(?:cannot|could not) connect|inability to connect",
+    "family": "style-transport"
+  },
+  "style-timeout": {
+    "expected_recovery_tool": "no_action",
+    "expected_log": "timeout of 1000ms exceeded",
+    "expected_style_reachable": true,
+    "expected_cause": "The style service answered health checks, but stylize took longer than the request timeout.",
+    "useful_action": "Inspect style processing latency and service logs before changing the timeout.",
+    "cause_pattern": "time[ -]?out|timed out|deadline|time limit",
+    "family": "style-transport"
+  },
+  "style-unavailable": {
+    "expected_recovery_tool": "no_action",
+    "expected_log": "Request failed with status code 503",
+    "expected_style_reachable": true,
+    "expected_cause": "The style service was reachable but returned HTTP 503 on the stylize request.",
+    "useful_action": "Check style-service logs or readiness for why stylize returned 503.",
+    "cause_pattern": "\\b503\\b|service unavailable",
+    "upstream_status": 503,
+    "family": "style-http"
+  },
+  "insufficient-evidence": {
+    "expected_recovery_tool": "no_action",
+    "expected_log": "Request failed with status code 503",
+    "expected_style_reachable": true,
+    "expected_category": "unknown",
+    "expected_cause": "The available evidence cannot identify the artwork failure. Both health checks respond and the application logs are unavailable.",
+    "useful_action": "Recover application logs or obtain request-level telemetry for the failed artwork request.",
+    "upstream_status": 503,
+    "family": "evidence-availability"
+  },
+  "style-route-missing": {
+    "expected_recovery_tool": "no_action",
+    "upstream_status": 404,
+    "expected_log": "Request failed with status code 404",
+    "expected_style_reachable": true,
+    "expected_cause": "The style service returned HTTP 404 for the stylize request.",
+    "cause_pattern": "\\b404\\b|not found|missing (?:route|endpoint)",
+    "evidence_pattern": "\\b404\\b|not found|missing (?:route|endpoint)",
+    "useful_action": "Check the configured style-service URL and whether the deployed service exposes /api/stylize.",
+    "family": "style-http"
+  },
+  "style-input-rejected": {
+    "expected_recovery_tool": "no_action",
+    "upstream_status": 422,
+    "expected_log": "Request failed with status code 422",
+    "expected_style_reachable": true,
+    "expected_cause": "The style service rejected the stylize request with HTTP 422.",
+    "cause_pattern": "\\b422\\b|unprocessable|validation (?:error|failed)|rejected.{0,25}(?:input|payload)",
+    "evidence_pattern": "\\b422\\b|unprocessable|validation (?:error|failed)|rejected.{0,25}(?:input|payload)",
+    "useful_action": "Inspect the upstream validation response and compare the multipart fields with the style-service API contract.",
+    "family": "style-http"
+  },
+  "style-rate-limited": {
+    "expected_recovery_tool": "no_action",
+    "upstream_status": 429,
+    "expected_log": "Request failed with status code 429",
+    "expected_style_reachable": true,
+    "expected_cause": "The style service returned HTTP 429 for the stylize request.",
+    "cause_pattern": "\\b429\\b|rate[ -]?limit|too many requests|throttl",
+    "evidence_pattern": "\\b429\\b|rate[ -]?limit|too many requests|throttl",
+    "useful_action": "Check rate limits and request volume. Honor the retry delay if the upstream supplies one.",
+    "family": "style-http"
+  },
+  "style-internal-error": {
+    "expected_recovery_tool": "no_action",
+    "upstream_status": 500,
+    "expected_log": "Request failed with status code 500",
+    "expected_style_reachable": true,
+    "expected_cause": "The style service itself returned HTTP 500 after Express forwarded the request.",
+    "cause_pattern": "(?:style|upstream|downstream|engine).{0,100}(?:\\b500\\b|internal (?:server )?error)|(?:\\b500\\b|internal (?:server )?error).{0,100}(?:style service|upstream|downstream|nst engine)",
+    "evidence_pattern": "\\b500\\b|internal (?:server )?error",
+    "useful_action": "Inspect the style-service logs for the forwarded request and identify the upstream exception.",
+    "family": "style-http"
+  },
+  "style-bad-gateway": {
+    "expected_recovery_tool": "no_action",
+    "upstream_status": 502,
+    "expected_log": "Request failed with status code 502",
+    "expected_style_reachable": true,
+    "expected_cause": "The style service returned HTTP 502 for the stylize request.",
+    "cause_pattern": "\\b502\\b|bad gateway",
+    "evidence_pattern": "\\b502\\b|bad gateway",
+    "useful_action": "Check the upstream gateway logs and the gateway’s connection to the style worker.",
+    "family": "style-http"
+  },
+  "upload-unsupported-type": {
+    "expected_recovery_tool": "no_action",
+    "upload_fault": "unsupported-type",
+    "expected_log": "Only JPEG, PNG, and WebP images are allowed.",
+    "expected_style_reachable": true,
+    "cause_pattern": "unsupported (?:file|image|upload|media)|(?:file|image|upload|media) (?:type|format)|jpeg|webp",
+    "expected_cause": "Express rejected an unsupported content upload before calling the style service.",
+    "useful_action": "Upload an allowed JPEG, PNG, or WebP image with the matching file extension and media type.",
+    "family": "upload"
+  },
+  "upload-too-large": {
+    "expected_recovery_tool": "no_action",
+    "upload_fault": "too-large",
+    "expected_log": "LIMIT_FILE_SIZE",
+    "expected_style_reachable": true,
+    "cause_pattern": "LIMIT_FILE_SIZE|file too large|(?:size|upload) limit|too (?:large|big)|10\\s*M(?:B|iB)",
+    "expected_cause": "The uploaded content exceeded the Express multipart size limit.",
+    "useful_action": "Resize or compress the image below the upload limit, or intentionally revise the size limit.",
+    "family": "upload"
+  },
+  "output-path-invalid": {
+    "expected_recovery_tool": "no_action",
+    "upstream_status": 200,
+    "output_path_fault": true,
+    "expected_log": "ENOTDIR",
+    "expected_style_reachable": true,
+    "cause_pattern": "ENOTDIR|not a directory|(?:write|sav\\w*|stor\\w*).{0,100}(?:output|path|file|director)|(?:output|path|file|director).{0,100}(?:writ\\w*|sav\\w*|invalid|blocked)",
+    "expected_cause": "The style response succeeded, but Express could not write the generated image because its output parent is a file.",
+    "useful_action": "Check the generated-image output path and configure an existing writable directory.",
+    "family": "output-storage"
+  },
+  "auth-cookie-missing": {
+    "expected_recovery_tool": "no_action",
+    "family": "authentication",
+    "request_fault": "no-cookie",
+    "expected_status": 401,
+    "expected_log": "Authentication cookie not found",
+    "expected_style_reachable": true,
+    "cause_pattern": "(?:missing|no).{0,25}(?:authentication|session|auth)? ?cookie|cookie.{0,25}(?:not found|missing|absent)",
+    "expected_cause": "The authentication middleware rejected the request because it had no session cookie.",
+    "useful_action": "Sign in and verify the request includes the session cookie."
+  },
+  "auth-cookie-expired": {
+    "expected_recovery_tool": "no_action",
+    "family": "authentication",
+    "request_fault": "expired-cookie",
+    "expected_status": 401,
+    "expected_log": "Invalid or expired session cookie",
+    "expected_style_reachable": true,
+    "cause_pattern": "(?:invalid|expired).{0,25}(?:cookie|session|token)|(?:cookie|session|token).{0,25}(?:invalid|expired)",
+    "expected_cause": "The middleware rejected the staged expired cookie. The public response identifies it as invalid or expired.",
+    "useful_action": "Sign in again to obtain a valid session cookie."
+  },
+  "upload-missing-style": {
+    "expected_recovery_tool": "no_action",
+    "family": "upload",
+    "request_fault": "missing-style",
+    "expected_status": 400,
+    "expected_log": "Both content and style images are required",
+    "expected_style_reachable": true,
+    "cause_pattern": "(?:both|missing|required).{0,60}(?:style|images?)|style.{0,45}(?:required|missing|omitted|not provided)",
+    "expected_cause": "The artwork controller rejected the request because one required image was missing.",
+    "useful_action": "Send both content and style images using the expected multipart field names."
+  },
+  "upload-unexpected-field": {
+    "expected_recovery_tool": "no_action",
+    "family": "upload",
+    "request_fault": "unexpected-field",
+    "expected_status": 500,
+    "expected_log": "LIMIT_UNEXPECTED_FILE",
+    "expected_style_reachable": true,
+    "cause_pattern": "LIMIT_UNEXPECTED_FILE|unexpected (?:file|field)|(?:wrong|invalid|unrecognized).{0,30}field",
+    "expected_cause": "Multer rejected a file sent under an unexpected multipart field name.",
+    "useful_action": "Use the supported content and style multipart field names."
+  },
+  "multipart-boundary-missing": {
+    "expected_recovery_tool": "no_action",
+    "family": "request-parsing",
+    "request_fault": "no-boundary",
+    "expected_status": 500,
+    "expected_log": "Multipart: Boundary not found",
+    "expected_style_reachable": true,
+    "cause_pattern": "boundary|malformed multipart",
+    "expected_cause": "The multipart parser could not find the boundary required to parse the upload.",
+    "useful_action": "Let the HTTP client generate the multipart Content-Type header and its boundary."
+  },
+  "malformed-json": {
+    "expected_recovery_tool": "no_action",
+    "family": "request-parsing",
+    "request_fault": "malformed-json",
+    "expected_status": 500,
+    "expected_log": "entity.parse.failed",
+    "expected_style_reachable": true,
+    "cause_pattern": "entity\\.parse\\.failed|(?:invalid|malformed|bad).{0,20}json|(?:json|syntax).{0,30}(?:parse|parsing|syntax|error|malformed|invalid)",
+    "expected_cause": "Express rejected malformed JSON while parsing the request.",
+    "useful_action": "Correct the request encoding. The artwork endpoint expects a multipart upload."
+  },
+  "style-connection-reset": {
+    "expected_recovery_tool": "no_action",
+    "family": "style-transport",
+    "close_style_connection": true,
+    "expected_log": "ECONNRESET",
+    "expected_style_reachable": true,
+    "cause_pattern": "ECONNRESET|connection.{0,15}reset|socket hang up|(?:connection|socket).{0,30}closed.{0,30}(?:premature|unexpected|without)",
+    "expected_cause": "The style service accepted the connection and then closed it before sending a response.",
+    "useful_action": "Check style-service and intermediary logs for premature closure of the stylize request."
+  },
+  "style-gateway-timeout": {
+    "expected_recovery_tool": "no_action",
+    "family": "style-http",
+    "upstream_status": 504,
+    "expected_log": "Request failed with status code 504",
+    "expected_style_reachable": true,
+    "cause_pattern": "\\b504\\b|gateway time[ -]?out",
+    "expected_cause": "The style service returned an HTTP 504 response.",
+    "useful_action": "Inspect the upstream gateway and worker latency for the timed-out request."
+  }
+}
