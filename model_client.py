@@ -4,7 +4,7 @@ import math
 import sys
 import time
 
-from groq import RateLimitError
+from groq import BadRequestError, RateLimitError
 
 
 def create_completion(client, **options):
@@ -26,3 +26,23 @@ def create_completion(client, **options):
             delay = max(1, delay)
             print(f"Groq rate limit. Retrying in {delay:g} seconds.", file=sys.stderr, flush=True)
             time.sleep(delay)
+
+
+def invalid_generated_json(error):
+    body = error.body if isinstance(error.body, dict) else {}
+    detail = body.get("error", body)
+    return isinstance(detail, dict) and (
+        detail.get("code") == "json_validate_failed"
+        or "failed to validate json" in str(detail.get("message", "")).lower()
+    )
+
+
+def decision_completion(client, **options):
+    try:
+        return create_completion(client, **options)
+    except BadRequestError as error:
+        if not invalid_generated_json(error):
+            raise
+    messages = [*options["messages"], {"role":"user", "content":
+        "Return a single valid JSON object. Use double-quoted keys and values, no Markdown and no text after the object."}]
+    return create_completion(client, **{**options, "messages":messages})

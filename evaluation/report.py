@@ -25,6 +25,15 @@ def failure_reason(row: dict) -> str:
         return "Invalid JSON"
     if row.get("error"):
         return row["error"]
+    reasons = {
+        "invalid_decision": "Response failed decision validation",
+        "tool_not_available": "Selected tool unavailable",
+        "conclusion_before_diagnostic": "Concluded before diagnostic",
+        "tool_budget": "Tool budget exhausted",
+        "duplicate_hypotheses": "Duplicate hypotheses",
+    }
+    if row.get("stop_reason") in reasons:
+        return reasons[row["stop_reason"]]
     verification = row.get("verification") or {}
     if (
         row.get("proposed_cause") == row["expected"]

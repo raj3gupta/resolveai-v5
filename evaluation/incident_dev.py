@@ -220,7 +220,6 @@ def main():
                         fault, context, memory, row.get("root_cause", row.get("error"))
                     )
 
-    previous = None
     for profile, matches in scores.items():
         current = sum(value is True for value in matches)
         print(
@@ -229,9 +228,7 @@ def main():
             "/",
             sum(value is not None for value in matches),
             f"scored ({matches.count(None)} execution errors)",
-            "baseline" if previous is None else f"change {current-previous:+d} matches",
         )
-        previous = current
 
 
 if __name__ == "__main__":
