@@ -32,7 +32,7 @@ def main():
         report = investigate(
             http,
             Groq(timeout=30, max_retries=0),
-            os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+            os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
             alert["request_id"],
             budget=args.budget,
             context=not args.no_context,

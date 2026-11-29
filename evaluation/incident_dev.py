@@ -83,7 +83,7 @@ def main():
         for fault, truth in entries.items()
     ]
     load_dotenv()
-    model = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+    model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     client = Groq(timeout=30, max_retries=0)
     scores = {}
     saved = {}

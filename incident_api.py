@@ -55,7 +55,7 @@ def run(i, alert):
             result = investigate(
                 http,
                 Groq(timeout=30, max_retries=0),
-                os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+                os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
                 alert.request_id,
                 budget=alert.budget,
                 context=alert.context,
