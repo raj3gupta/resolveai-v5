@@ -24,7 +24,11 @@ def create_completion(client, **options):
             if delay > 60:
                 raise
             delay = max(1, delay)
-            print(f"Groq rate limit. Retrying in {delay:g} seconds.", file=sys.stderr, flush=True)
+            print(
+                f"Groq rate limit. Retrying in {delay:g} seconds.",
+                file=sys.stderr,
+                flush=True,
+            )
             time.sleep(delay)
 
 
@@ -37,12 +41,26 @@ def invalid_generated_json(error):
     )
 
 
+def unexpected_generated_tool_call(error):
+    body = error.body if isinstance(error.body, dict) else {}
+    detail = body.get("error", body)
+    return isinstance(detail, dict) and (
+        "tool choice is none, but model called a tool"
+        in str(detail.get("message", "")).lower()
+    )
+
+
 def decision_completion(client, **options):
     try:
         return create_completion(client, **options)
     except BadRequestError as error:
-        if not invalid_generated_json(error):
+        if not (invalid_generated_json(error) or unexpected_generated_tool_call(error)):
             raise
-    messages = [*options["messages"], {"role":"user", "content":
-        "Return a single valid JSON object. Use double-quoted keys and values, no Markdown and no text after the object."}]
-    return create_completion(client, **{**options, "messages":messages})
+    messages = [
+        *options["messages"],
+        {
+            "role": "user",
+            "content": "Return a single valid JSON object. Use double-quoted keys and values, no Markdown and no text after the object.",
+        },
+    ]
+    return create_completion(client, **{**options, "messages": messages})

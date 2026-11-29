@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from incident_lab import app
 from investigation import investigate, observe, TOOLS
 from incident_memory import retrieve
-from model_client import invalid_generated_json
+from model_client import invalid_generated_json, unexpected_generated_tool_call
 
 CASES = dict(
     zip(
@@ -206,6 +206,9 @@ def main():
                                 http_status=exc.status_code,
                                 provider_message=str(message)[:500],
                                 invalid_generation=invalid_generated_json(exc),
+                                unexpected_tool_call=unexpected_generated_tool_call(
+                                    exc
+                                ),
                             )
                     out.write(json.dumps(row) + "\n")
                     out.flush()
@@ -215,8 +218,8 @@ def main():
                             f"{args.output}. Resume after the limit resets with --resume-from "
                             "and a fresh --output path."
                         )
-                    if row.get("http_status") in (400, 401, 403, 404) and not row.get(
-                        "invalid_generation"
+                    if row.get("http_status") in (400, 401, 403, 404) and not (
+                        row.get("invalid_generation") or row.get("unexpected_tool_call")
                     ):
                         raise SystemExit(
                             f"Groq rejected the request ({row['http_status']}): {row['provider_message']}. Run stopped; partial results saved to {args.output}."
