@@ -1,6 +1,5 @@
 {
   "db-credentials": {
-    "expected_recovery_tool": "no_action",
     "family": "database",
     "category": "database_failure",
     "cause_pattern": "authenticat|credential|password",
@@ -43,7 +42,6 @@
     }
   },
   "db-pool-exhausted": {
-    "expected_recovery_tool": "no_action",
     "family": "database",
     "category": "database_failure",
     "cause_pattern": "pool.{0,45}(?:exhaust|full|saturat)|all.{0,25}connections",
@@ -86,7 +84,6 @@
     }
   },
   "db-migration-missing": {
-    "expected_recovery_tool": "no_action",
     "family": "database",
     "category": "application_error",
     "cause_pattern": "42P01|migration|missing (?:database )?(?:table|relation)|relation.{0,45}does not exist",
@@ -129,7 +126,6 @@
     }
   },
   "db-read-only": {
-    "expected_recovery_tool": "no_action",
     "family": "database",
     "category": "application_error",
     "cause_pattern": "25006|read.only|replica",
@@ -172,7 +168,6 @@
     }
   },
   "db-deadlock": {
-    "expected_recovery_tool": "no_action",
     "family": "database",
     "category": "application_error",
     "cause_pattern": "40P01|deadlock",
@@ -215,7 +210,6 @@
     }
   },
   "storage-full": {
-    "expected_recovery_tool": "no_action",
     "family": "storage",
     "category": "application_error",
     "cause_pattern": "ENOSPC|no space|disk full|storage.{0,25}full",
@@ -258,7 +252,6 @@
     }
   },
   "storage-permission": {
-    "expected_recovery_tool": "no_action",
     "family": "storage",
     "category": "application_error",
     "cause_pattern": "EACCES|permission denied|insufficient.{0,10}permission",
@@ -301,7 +294,6 @@
     }
   },
   "storage-read-only": {
-    "expected_recovery_tool": "no_action",
     "family": "storage",
     "category": "application_error",
     "cause_pattern": "EROFS|read.only",
@@ -344,7 +336,6 @@
     }
   },
   "storage-quota": {
-    "expected_recovery_tool": "no_action",
     "family": "storage",
     "category": "application_error",
     "cause_pattern": "EDQUOT|quota",
@@ -387,7 +378,6 @@
     }
   },
   "storage-object-missing": {
-    "expected_recovery_tool": "no_action",
     "family": "storage",
     "category": "application_error",
     "cause_pattern": "NoSuchKey|object.{0,30}(?:missing|not found)|missing.{0,30}object",
@@ -430,7 +420,6 @@
     }
   },
   "dependency-dns": {
-    "expected_recovery_tool": "no_action",
     "family": "dependency",
     "category": "application_error",
     "cause_pattern": "ENOTFOUND|DNS|resolve.{0,25}(?:host|name)",
@@ -473,7 +462,6 @@
     }
   },
   "dependency-cert-expired": {
-    "expected_recovery_tool": "no_action",
     "family": "dependency",
     "category": "application_error",
     "cause_pattern": "CERT_HAS_EXPIRED|certif.{0,30}expir|expired.{0,20}certif",
@@ -516,7 +504,6 @@
     }
   },
   "dependency-cert-name": {
-    "expected_recovery_tool": "no_action",
     "family": "dependency",
     "category": "application_error",
     "cause_pattern": "ALTNAME|hostname.{0,25}mismatch|certificate.{0,40}(?:match|hostname)",
@@ -559,7 +546,6 @@
     }
   },
   "dependency-bad-json": {
-    "expected_recovery_tool": "no_action",
     "family": "dependency",
     "category": "application_error",
     "cause_pattern": "HTML|(?:invalid|malformed|non[- ]?) JSON|JSON pars",
@@ -602,7 +588,6 @@
     }
   },
   "dependency-credentials": {
-    "expected_recovery_tool": "no_action",
     "family": "dependency",
     "category": "application_error",
     "cause_pattern": "expired.{0,25}token|token.{0,25}expir",
@@ -645,7 +630,6 @@
     }
   },
   "job-memory-limit": {
-    "expected_recovery_tool": "no_action",
     "family": "jobs",
     "category": "application_error",
     "cause_pattern": "OOM|out of memory|memory limit",
@@ -688,7 +672,6 @@
     }
   },
   "job-poison-message": {
-    "expected_recovery_tool": "no_action",
     "family": "jobs",
     "category": "application_error",
     "cause_pattern": "source_image|missing.{0,35}(?:field|payload)|malformed.{0,15}(?:job|message)",
@@ -731,7 +714,6 @@
     }
   },
   "job-worker-paused": {
-    "expected_recovery_tool": "no_action",
     "family": "jobs",
     "category": "application_error",
     "cause_pattern": "consumer.{0,25}(?:disabled|paused)|(?:disabled|paused).{0,25}(?:workers|consumers)|no active workers",
@@ -774,7 +756,6 @@
     }
   },
   "job-lease-expired": {
-    "expected_recovery_tool": "no_action",
     "family": "jobs",
     "category": "application_error",
     "cause_pattern": "lease.{0,25}expir|missed heartbeat|heartbeat.{0,25}(?:lost|missing)",
@@ -817,7 +798,6 @@
     }
   },
   "app-missing-secret": {
-    "expected_recovery_tool": "no_action",
     "family": "application",
     "category": "application_error",
     "cause_pattern": "EXPORT_SIGNING_KEY|missing.{0,45}(?:environment|signing key|secret|config)",
@@ -860,7 +840,6 @@
     }
   },
   "app-unhandled-type": {
-    "expected_recovery_tool": "no_action",
     "family": "application",
     "category": "application_error",
     "cause_pattern": "TypeError|undefined",
@@ -903,7 +882,6 @@
     }
   },
   "app-duplicate-order": {
-    "expected_recovery_tool": "no_action",
     "family": "application",
     "category": "application_error",
     "cause_pattern": "idempotenc|duplicat|already exists",
@@ -946,7 +924,6 @@
     }
   },
   "app-image-decoder": {
-    "expected_recovery_tool": "no_action",
     "family": "application",
     "category": "application_error",
     "cause_pattern": "CRC|corrupt.{0,20}(?:image|PNG)|invalid PNG",
@@ -989,7 +966,6 @@
     }
   },
   "unknown-logs-offline": {
-    "expected_recovery_tool": "no_action",
     "family": "insufficient-evidence",
     "category": "unknown",
     "evidence_pattern": "logs?.{0,40}(?:unavailable|missing)|503",
@@ -1022,7 +998,6 @@
     }
   },
   "unknown-generic-message": {
-    "expected_recovery_tool": "no_action",
     "family": "insufficient-evidence",
     "category": "unknown",
     "evidence_pattern": "generic|internal server error|logs?.{0,35}(?:500|error|detail)",
@@ -1059,7 +1034,6 @@
     }
   },
   "unknown-stale-error": {
-    "expected_recovery_tool": "no_action",
     "family": "insufficient-evidence",
     "category": "unknown",
     "evidence_pattern": "different request|R99|older|stale|earlier|no.{0,30}(?:matching|correlat)",
@@ -1096,7 +1070,6 @@
     }
   },
   "unknown-empty-log": {
-    "expected_recovery_tool": "no_action",
     "family": "insufficient-evidence",
     "category": "unknown",
     "evidence_pattern": "no (?:records|logs|entries)|empty|no.{0,35}(?:evidence|matching)",
@@ -1129,7 +1102,6 @@
     }
   },
   "engine-deadline-regression": {
-    "expected_recovery_tool": "restore_engine_deadline",
     "family": "engine-telemetry",
     "category": "application_error",
     "cause_pattern": "deadline.{0,40}(?:short|reduc|lower|120)|(?:short|reduc|lower).{0,30}deadline",
@@ -1185,7 +1157,6 @@
     }
   },
   "engine-queue-saturated": {
-    "expected_recovery_tool": "no_action",
     "family": "engine-telemetry",
     "category": "application_error",
     "cause_pattern": "queue|backlog|workers.{0,20}busy",
@@ -1243,7 +1214,6 @@
     }
   },
   "engine-other-request-records": {
-    "expected_recovery_tool": "no_action",
     "family": "engine-telemetry",
     "category": "unknown",
     "cause_pattern": null,

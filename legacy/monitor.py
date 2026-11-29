@@ -3,7 +3,11 @@
 import json
 import os
 
-from diagnostics import read_endpoint
+import sys
+from pathlib import Path as ProjectPath
+sys.path.insert(0, str(ProjectPath(__file__).resolve().parents[1]))
+
+from legacy.diagnostics import read_endpoint
 
 
 def build_alert(probe):

@@ -7,3 +7,6 @@ eval-runs/
 alert.json
 node_modules/
 nst/uploads/
+incidents.sqlite*
+recovery-audit.jsonl
+dev*-results.jsonl

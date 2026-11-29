@@ -1,6 +1,5 @@
 {
   "service-offline": {
-    "expected_recovery_tool": "no_action",
     "expected_log": "ECONNREFUSED",
     "expected_style_reachable": false,
     "expected_cause": "Express could not open a connection to the style service.",
@@ -9,7 +8,6 @@
     "family": "style-transport"
   },
   "style-timeout": {
-    "expected_recovery_tool": "no_action",
     "expected_log": "timeout of 1000ms exceeded",
     "expected_style_reachable": true,
     "expected_cause": "The style service answered health checks, but stylize took longer than the request timeout.",
@@ -18,7 +16,6 @@
     "family": "style-transport"
   },
   "style-unavailable": {
-    "expected_recovery_tool": "no_action",
     "expected_log": "Request failed with status code 503",
     "expected_style_reachable": true,
     "expected_cause": "The style service was reachable but returned HTTP 503 on the stylize request.",
@@ -28,7 +25,6 @@
     "family": "style-http"
   },
   "insufficient-evidence": {
-    "expected_recovery_tool": "no_action",
     "expected_log": "Request failed with status code 503",
     "expected_style_reachable": true,
     "expected_category": "unknown",
@@ -38,7 +34,6 @@
     "family": "evidence-availability"
   },
   "style-route-missing": {
-    "expected_recovery_tool": "no_action",
     "upstream_status": 404,
     "expected_log": "Request failed with status code 404",
     "expected_style_reachable": true,
@@ -49,7 +44,6 @@
     "family": "style-http"
   },
   "style-input-rejected": {
-    "expected_recovery_tool": "no_action",
     "upstream_status": 422,
     "expected_log": "Request failed with status code 422",
     "expected_style_reachable": true,
@@ -60,7 +54,6 @@
     "family": "style-http"
   },
   "style-rate-limited": {
-    "expected_recovery_tool": "no_action",
     "upstream_status": 429,
     "expected_log": "Request failed with status code 429",
     "expected_style_reachable": true,
@@ -71,7 +64,6 @@
     "family": "style-http"
   },
   "style-internal-error": {
-    "expected_recovery_tool": "no_action",
     "upstream_status": 500,
     "expected_log": "Request failed with status code 500",
     "expected_style_reachable": true,
@@ -82,7 +74,6 @@
     "family": "style-http"
   },
   "style-bad-gateway": {
-    "expected_recovery_tool": "no_action",
     "upstream_status": 502,
     "expected_log": "Request failed with status code 502",
     "expected_style_reachable": true,
@@ -93,7 +84,6 @@
     "family": "style-http"
   },
   "upload-unsupported-type": {
-    "expected_recovery_tool": "no_action",
     "upload_fault": "unsupported-type",
     "expected_log": "Only JPEG, PNG, and WebP images are allowed.",
     "expected_style_reachable": true,
@@ -103,7 +93,6 @@
     "family": "upload"
   },
   "upload-too-large": {
-    "expected_recovery_tool": "no_action",
     "upload_fault": "too-large",
     "expected_log": "LIMIT_FILE_SIZE",
     "expected_style_reachable": true,
@@ -113,7 +102,6 @@
     "family": "upload"
   },
   "output-path-invalid": {
-    "expected_recovery_tool": "no_action",
     "upstream_status": 200,
     "output_path_fault": true,
     "expected_log": "ENOTDIR",
@@ -124,7 +112,6 @@
     "family": "output-storage"
   },
   "auth-cookie-missing": {
-    "expected_recovery_tool": "no_action",
     "family": "authentication",
     "request_fault": "no-cookie",
     "expected_status": 401,
@@ -135,7 +122,6 @@
     "useful_action": "Sign in and verify the request includes the session cookie."
   },
   "auth-cookie-expired": {
-    "expected_recovery_tool": "no_action",
     "family": "authentication",
     "request_fault": "expired-cookie",
     "expected_status": 401,
@@ -146,7 +132,6 @@
     "useful_action": "Sign in again to obtain a valid session cookie."
   },
   "upload-missing-style": {
-    "expected_recovery_tool": "no_action",
     "family": "upload",
     "request_fault": "missing-style",
     "expected_status": 400,
@@ -157,7 +142,6 @@
     "useful_action": "Send both content and style images using the expected multipart field names."
   },
   "upload-unexpected-field": {
-    "expected_recovery_tool": "no_action",
     "family": "upload",
     "request_fault": "unexpected-field",
     "expected_status": 500,
@@ -168,7 +152,6 @@
     "useful_action": "Use the supported content and style multipart field names."
   },
   "multipart-boundary-missing": {
-    "expected_recovery_tool": "no_action",
     "family": "request-parsing",
     "request_fault": "no-boundary",
     "expected_status": 500,
@@ -179,7 +162,6 @@
     "useful_action": "Let the HTTP client generate the multipart Content-Type header and its boundary."
   },
   "malformed-json": {
-    "expected_recovery_tool": "no_action",
     "family": "request-parsing",
     "request_fault": "malformed-json",
     "expected_status": 500,
@@ -190,7 +172,6 @@
     "useful_action": "Correct the request encoding. The artwork endpoint expects a multipart upload."
   },
   "style-connection-reset": {
-    "expected_recovery_tool": "no_action",
     "family": "style-transport",
     "close_style_connection": true,
     "expected_log": "ECONNRESET",
@@ -200,7 +181,6 @@
     "useful_action": "Check style-service and intermediary logs for premature closure of the stylize request."
   },
   "style-gateway-timeout": {
-    "expected_recovery_tool": "no_action",
     "family": "style-http",
     "upstream_status": 504,
     "expected_log": "Request failed with status code 504",

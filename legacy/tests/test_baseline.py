@@ -7,9 +7,9 @@ from unittest.mock import Mock, patch
 from fastapi.testclient import TestClient
 from groq.types.chat import ChatCompletionMessage
 
-from agent import MAX_TOOL_ROUNDS, diagnose
-from monitor import build_alert
-from service import create_app
+from legacy.agent import MAX_TOOL_ROUNDS, diagnose
+from legacy.monitor import build_alert
+from legacy.service import create_app
 
 
 class ServiceTests(unittest.TestCase):
@@ -58,7 +58,7 @@ class AgentTests(unittest.TestCase):
         message = ChatCompletionMessage(role="assistant", **fields)
         return SimpleNamespace(choices=[SimpleNamespace(message=message)])
 
-    @patch("agent.read_endpoint", return_value={"body": {"reachable": False}})
+    @patch("legacy.agent.read_endpoint", return_value={"body": {"reachable": False}})
     def test_agent_returns_tool_evidence_to_model_and_saves_it(self, read_endpoint):
         self.complete.side_effect = [
             self.tool_request, self.reply(content=json.dumps(self.diagnosis))
@@ -71,7 +71,7 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(messages[-1]["tool_call_id"], "test_call")
         self.assertEqual(json.loads(messages[-1]["content"]), read_endpoint.return_value)
 
-    @patch("agent.read_endpoint", return_value={"body": {"reachable": False}})
+    @patch("legacy.agent.read_endpoint", return_value={"body": {"reachable": False}})
     def test_last_request_disables_tools(self, read_endpoint):
         self.complete.side_effect = [self.tool_request] * MAX_TOOL_ROUNDS + [
             self.reply(content=json.dumps(self.diagnosis))

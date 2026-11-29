@@ -5,8 +5,8 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from agent import DEFAULT_MODEL, Groq, GroqError, diagnose
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from legacy.agent import DEFAULT_MODEL, Groq, GroqError, diagnose
 
 ALERT = {"service": "nst-backend", "path": "/api/generate", "status": 500,
          "request_id": "R17", "observation": "Artwork generation failed."}

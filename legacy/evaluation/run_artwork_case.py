@@ -85,7 +85,7 @@ def style_service(scenario):
                 thread.join()
 
 
-def prepare_backend(project, target, case=None, *, recovery=False):
+def prepare_backend(project, target, case=None):
     shutil.copytree(project / "nst" / "src", target / "src")
     (target / "node_modules").symlink_to((project / "nst" / "node_modules").resolve())
     app = target / "src" / "app.js"
@@ -111,7 +111,7 @@ app.use('/api/generate', (req, res, next) => {
     original = service.read_text()
     if "timeout: 60000" not in original:
         raise RuntimeError("NST timeout configuration changed. Update the fixture before running.")
-    timeout = 65000 if recovery else 1000
+    timeout = 1000
     service_source = original.replace("timeout: 60000", f"timeout: {timeout}, proxy: false", 1)
     if case and case.get("output_path_fault"):
         blocked_parent = target / "blocked-output"
@@ -158,16 +158,6 @@ app.use('/api/generate', (req, res, next) => {
         "'NST backend listening on port ' + process.env.ARTWORK_EVAL_PORT",
         1,
     )
-    if recovery:
-        # Substitute only the storage step in this temporary backend.
-        launcher = """
-require('./src/models/artwork.model').create = async artwork => {
-    if (require('node:fs').existsSync('fail-recovery-storage')) {
-        throw new Error('Simulated artwork storage failure');
-    }
-    return artwork;
-};
-""" + launcher
     (target / "server.js").write_text(launcher)
 
 

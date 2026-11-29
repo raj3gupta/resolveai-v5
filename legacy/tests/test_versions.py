@@ -3,8 +3,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from agent import diagnose
-from evaluation.evaluate import score
+from legacy.agent import diagnose
+from legacy.evaluation.evaluate import score
 from groq import RateLimitError
 import httpx
 from model_client import create_completion
@@ -38,7 +38,7 @@ class VersionTests(unittest.TestCase):
             "recommended_action": "Check style processing latency.",
         }
 
-    @patch("agent.read_endpoint", return_value={"http_status": 200, "body": {
+    @patch("legacy.agent.read_endpoint", return_value={"http_status": 200, "body": {
         "entries": [{"message": "timeout of 1000ms exceeded"}]
     }})
     def test_revision_can_collect_evidence_before_acceptance(self, read_endpoint):

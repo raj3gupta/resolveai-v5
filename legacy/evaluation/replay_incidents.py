@@ -9,8 +9,8 @@ import sys
 from dotenv import load_dotenv
 from groq import AuthenticationError, Groq, GroqError
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from agent import DEFAULT_MODEL, diagnose
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from legacy.agent import DEFAULT_MODEL, diagnose
 
 CASES = json.loads(Path(__file__).with_name("incident_replays.json").read_text())
 
