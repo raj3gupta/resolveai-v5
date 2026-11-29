@@ -209,6 +209,12 @@ def main():
                             )
                     out.write(json.dumps(row) + "\n")
                     out.flush()
+                    if row.get("http_status") == 429:
+                        raise SystemExit(
+                            f"Groq rate limit persisted after retry handling. Partial results saved to "
+                            f"{args.output}. Resume after the limit resets with --resume-from "
+                            "and a fresh --output path."
+                        )
                     if row.get("http_status") in (400, 401, 403, 404) and not row.get(
                         "invalid_generation"
                     ):
