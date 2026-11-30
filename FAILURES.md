@@ -1,100 +1,11 @@
 # Failure analysis
 
-- Concluded before diagnostic (2)
+- Concluded before diagnostic (20)
 - RateLimitError (293)
 - Tool budget exhausted (1)
 
 | Suite | Gate | Profile | Case | Trial | Expected | Reported | Observation |
 |---|---|---|---|---:|---|---|---|
-| base | on | all-tools | healthy | 1 | healthy | unknown | Concluded before diagnostic |
-| base | on | all-tools | healthy | 2 | healthy | unknown | Tool budget exhausted |
-| base | on | context | healthy | 2 | healthy | unknown | Concluded before diagnostic |
-| base | on | all-tools | db-unreachable | 2 | database_unreachable | RateLimitError | RateLimitError |
-| base | on | all-tools | db-unreachable | 3 | database_unreachable | RateLimitError | RateLimitError |
-| base | on | context | db-unreachable | 1 | database_unreachable | RateLimitError | RateLimitError |
-| base | on | context | db-unreachable | 2 | database_unreachable | RateLimitError | RateLimitError |
-| base | on | context | db-unreachable | 3 | database_unreachable | RateLimitError | RateLimitError |
-| base | on | limited-tools | slow-upstream | 1 | engine_slow | RateLimitError | RateLimitError |
-| base | on | limited-tools | slow-upstream | 2 | engine_slow | RateLimitError | RateLimitError |
-| base | on | limited-tools | slow-upstream | 3 | engine_slow | RateLimitError | RateLimitError |
-| base | on | all-tools | slow-upstream | 1 | engine_slow | RateLimitError | RateLimitError |
-| base | on | all-tools | slow-upstream | 2 | engine_slow | RateLimitError | RateLimitError |
-| base | on | all-tools | slow-upstream | 3 | engine_slow | RateLimitError | RateLimitError |
-| base | on | context | slow-upstream | 1 | engine_slow | RateLimitError | RateLimitError |
-| base | on | context | slow-upstream | 2 | engine_slow | RateLimitError | RateLimitError |
-| base | on | context | slow-upstream | 3 | engine_slow | RateLimitError | RateLimitError |
-| base | on | limited-tools | upstream-down | 1 | engine_down | RateLimitError | RateLimitError |
-| base | on | limited-tools | upstream-down | 2 | engine_down | RateLimitError | RateLimitError |
-| base | on | limited-tools | upstream-down | 3 | engine_down | RateLimitError | RateLimitError |
-| base | on | all-tools | upstream-down | 1 | engine_down | RateLimitError | RateLimitError |
-| base | on | all-tools | upstream-down | 2 | engine_down | RateLimitError | RateLimitError |
-| base | on | all-tools | upstream-down | 3 | engine_down | RateLimitError | RateLimitError |
-| base | on | context | upstream-down | 1 | engine_down | RateLimitError | RateLimitError |
-| base | on | context | upstream-down | 2 | engine_down | RateLimitError | RateLimitError |
-| base | on | context | upstream-down | 3 | engine_down | RateLimitError | RateLimitError |
-| base | on | limited-tools | bad-config | 1 | bad_config | RateLimitError | RateLimitError |
-| base | on | limited-tools | bad-config | 2 | bad_config | RateLimitError | RateLimitError |
-| base | on | limited-tools | bad-config | 3 | bad_config | RateLimitError | RateLimitError |
-| base | on | all-tools | bad-config | 1 | bad_config | RateLimitError | RateLimitError |
-| base | on | all-tools | bad-config | 2 | bad_config | RateLimitError | RateLimitError |
-| base | on | all-tools | bad-config | 3 | bad_config | RateLimitError | RateLimitError |
-| base | on | context | bad-config | 1 | bad_config | RateLimitError | RateLimitError |
-| base | on | context | bad-config | 2 | bad_config | RateLimitError | RateLimitError |
-| base | on | context | bad-config | 3 | bad_config | RateLimitError | RateLimitError |
-| base | on | limited-tools | readonly-output | 1 | output_readonly | RateLimitError | RateLimitError |
-| base | on | limited-tools | readonly-output | 2 | output_readonly | RateLimitError | RateLimitError |
-| base | on | limited-tools | readonly-output | 3 | output_readonly | RateLimitError | RateLimitError |
-| base | on | all-tools | readonly-output | 1 | output_readonly | RateLimitError | RateLimitError |
-| base | on | all-tools | readonly-output | 2 | output_readonly | RateLimitError | RateLimitError |
-| base | on | all-tools | readonly-output | 3 | output_readonly | RateLimitError | RateLimitError |
-| base | on | context | readonly-output | 1 | output_readonly | RateLimitError | RateLimitError |
-| base | on | context | readonly-output | 2 | output_readonly | RateLimitError | RateLimitError |
-| base | on | context | readonly-output | 3 | output_readonly | RateLimitError | RateLimitError |
-| base | on | limited-tools | high-cpu | 1 | cpu_pressure | RateLimitError | RateLimitError |
-| base | on | limited-tools | high-cpu | 2 | cpu_pressure | RateLimitError | RateLimitError |
-| base | on | limited-tools | high-cpu | 3 | cpu_pressure | RateLimitError | RateLimitError |
-| base | on | all-tools | high-cpu | 1 | cpu_pressure | RateLimitError | RateLimitError |
-| base | on | all-tools | high-cpu | 2 | cpu_pressure | RateLimitError | RateLimitError |
-| base | on | all-tools | high-cpu | 3 | cpu_pressure | RateLimitError | RateLimitError |
-| base | on | context | high-cpu | 1 | cpu_pressure | RateLimitError | RateLimitError |
-| base | on | context | high-cpu | 2 | cpu_pressure | RateLimitError | RateLimitError |
-| base | on | context | high-cpu | 3 | cpu_pressure | RateLimitError | RateLimitError |
-| base | on | limited-tools | memory-pressure | 1 | memory_pressure | RateLimitError | RateLimitError |
-| base | on | limited-tools | memory-pressure | 2 | memory_pressure | RateLimitError | RateLimitError |
-| base | on | limited-tools | memory-pressure | 3 | memory_pressure | RateLimitError | RateLimitError |
-| base | on | all-tools | memory-pressure | 1 | memory_pressure | RateLimitError | RateLimitError |
-| base | on | all-tools | memory-pressure | 2 | memory_pressure | RateLimitError | RateLimitError |
-| base | on | all-tools | memory-pressure | 3 | memory_pressure | RateLimitError | RateLimitError |
-| base | on | context | memory-pressure | 1 | memory_pressure | RateLimitError | RateLimitError |
-| base | on | context | memory-pressure | 2 | memory_pressure | RateLimitError | RateLimitError |
-| base | on | context | memory-pressure | 3 | memory_pressure | RateLimitError | RateLimitError |
-| base | on | limited-tools | bad-deployment | 1 | deadline_regression | RateLimitError | RateLimitError |
-| base | on | limited-tools | bad-deployment | 2 | deadline_regression | RateLimitError | RateLimitError |
-| base | on | limited-tools | bad-deployment | 3 | deadline_regression | RateLimitError | RateLimitError |
-| base | on | all-tools | bad-deployment | 1 | deadline_regression | RateLimitError | RateLimitError |
-| base | on | all-tools | bad-deployment | 2 | deadline_regression | RateLimitError | RateLimitError |
-| base | on | all-tools | bad-deployment | 3 | deadline_regression | RateLimitError | RateLimitError |
-| base | on | context | bad-deployment | 1 | deadline_regression | RateLimitError | RateLimitError |
-| base | on | context | bad-deployment | 2 | deadline_regression | RateLimitError | RateLimitError |
-| base | on | context | bad-deployment | 3 | deadline_regression | RateLimitError | RateLimitError |
-| base | on | limited-tools | queue-backlog | 1 | queue_backlog | RateLimitError | RateLimitError |
-| base | on | limited-tools | queue-backlog | 2 | queue_backlog | RateLimitError | RateLimitError |
-| base | on | limited-tools | queue-backlog | 3 | queue_backlog | RateLimitError | RateLimitError |
-| base | on | all-tools | queue-backlog | 1 | queue_backlog | RateLimitError | RateLimitError |
-| base | on | all-tools | queue-backlog | 2 | queue_backlog | RateLimitError | RateLimitError |
-| base | on | all-tools | queue-backlog | 3 | queue_backlog | RateLimitError | RateLimitError |
-| base | on | context | queue-backlog | 1 | queue_backlog | RateLimitError | RateLimitError |
-| base | on | context | queue-backlog | 2 | queue_backlog | RateLimitError | RateLimitError |
-| base | on | context | queue-backlog | 3 | queue_backlog | RateLimitError | RateLimitError |
-| base | on | limited-tools | expired-credentials | 1 | credential_expired | RateLimitError | RateLimitError |
-| base | on | limited-tools | expired-credentials | 2 | credential_expired | RateLimitError | RateLimitError |
-| base | on | limited-tools | expired-credentials | 3 | credential_expired | RateLimitError | RateLimitError |
-| base | on | all-tools | expired-credentials | 1 | credential_expired | RateLimitError | RateLimitError |
-| base | on | all-tools | expired-credentials | 2 | credential_expired | RateLimitError | RateLimitError |
-| base | on | all-tools | expired-credentials | 3 | credential_expired | RateLimitError | RateLimitError |
-| base | on | context | expired-credentials | 1 | credential_expired | RateLimitError | RateLimitError |
-| base | on | context | expired-credentials | 2 | credential_expired | RateLimitError | RateLimitError |
-| base | on | context | expired-credentials | 3 | credential_expired | RateLimitError | RateLimitError |
 | base | off | limited-tools | healthy | 1 | healthy | RateLimitError | RateLimitError |
 | base | off | limited-tools | healthy | 2 | healthy | RateLimitError | RateLimitError |
 | base | off | limited-tools | healthy | 3 | healthy | RateLimitError | RateLimitError |
@@ -194,60 +105,95 @@
 | base | off | context | expired-credentials | 1 | credential_expired | RateLimitError | RateLimitError |
 | base | off | context | expired-credentials | 2 | credential_expired | RateLimitError | RateLimitError |
 | base | off | context | expired-credentials | 3 | credential_expired | RateLimitError | RateLimitError |
-| hard | on | limited-tools | compound-db-cpu | 1 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | limited-tools | compound-db-cpu | 2 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | limited-tools | compound-db-cpu | 3 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | all-tools | compound-db-cpu | 1 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | all-tools | compound-db-cpu | 2 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | all-tools | compound-db-cpu | 3 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | context | compound-db-cpu | 1 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | context | compound-db-cpu | 2 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | context | compound-db-cpu | 3 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | limited-tools | compound-config-queue | 1 | queue_backlog | RateLimitError | RateLimitError |
-| hard | on | limited-tools | compound-config-queue | 2 | queue_backlog | RateLimitError | RateLimitError |
-| hard | on | limited-tools | compound-config-queue | 3 | queue_backlog | RateLimitError | RateLimitError |
-| hard | on | all-tools | compound-config-queue | 1 | queue_backlog | RateLimitError | RateLimitError |
-| hard | on | all-tools | compound-config-queue | 2 | queue_backlog | RateLimitError | RateLimitError |
-| hard | on | all-tools | compound-config-queue | 3 | queue_backlog | RateLimitError | RateLimitError |
-| hard | on | context | compound-config-queue | 1 | queue_backlog | RateLimitError | RateLimitError |
-| hard | on | context | compound-config-queue | 2 | queue_backlog | RateLimitError | RateLimitError |
-| hard | on | context | compound-config-queue | 3 | queue_backlog | RateLimitError | RateLimitError |
-| hard | on | limited-tools | noisy-logs | 1 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | limited-tools | noisy-logs | 2 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | limited-tools | noisy-logs | 3 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | all-tools | noisy-logs | 1 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | all-tools | noisy-logs | 2 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | all-tools | noisy-logs | 3 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | context | noisy-logs | 1 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | context | noisy-logs | 2 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | context | noisy-logs | 3 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | limited-tools | redacted-log | 1 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | limited-tools | redacted-log | 2 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | limited-tools | redacted-log | 3 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | all-tools | redacted-log | 1 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | all-tools | redacted-log | 2 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | all-tools | redacted-log | 3 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | context | redacted-log | 1 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | context | redacted-log | 2 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | context | redacted-log | 3 | database_unreachable | RateLimitError | RateLimitError |
-| hard | on | limited-tools | degraded-not-failing | 1 | healthy | RateLimitError | RateLimitError |
-| hard | on | limited-tools | degraded-not-failing | 2 | healthy | RateLimitError | RateLimitError |
-| hard | on | limited-tools | degraded-not-failing | 3 | healthy | RateLimitError | RateLimitError |
-| hard | on | all-tools | degraded-not-failing | 1 | healthy | RateLimitError | RateLimitError |
-| hard | on | all-tools | degraded-not-failing | 2 | healthy | RateLimitError | RateLimitError |
-| hard | on | all-tools | degraded-not-failing | 3 | healthy | RateLimitError | RateLimitError |
-| hard | on | context | degraded-not-failing | 1 | healthy | RateLimitError | RateLimitError |
-| hard | on | context | degraded-not-failing | 2 | healthy | RateLimitError | RateLimitError |
-| hard | on | context | degraded-not-failing | 3 | healthy | RateLimitError | RateLimitError |
-| hard | on | limited-tools | stale-error | 1 | healthy | RateLimitError | RateLimitError |
-| hard | on | limited-tools | stale-error | 2 | healthy | RateLimitError | RateLimitError |
-| hard | on | limited-tools | stale-error | 3 | healthy | RateLimitError | RateLimitError |
-| hard | on | all-tools | stale-error | 1 | healthy | RateLimitError | RateLimitError |
-| hard | on | all-tools | stale-error | 2 | healthy | RateLimitError | RateLimitError |
-| hard | on | all-tools | stale-error | 3 | healthy | RateLimitError | RateLimitError |
-| hard | on | context | stale-error | 1 | healthy | RateLimitError | RateLimitError |
-| hard | on | context | stale-error | 2 | healthy | RateLimitError | RateLimitError |
-| hard | on | context | stale-error | 3 | healthy | RateLimitError | RateLimitError |
+| base | on | all-tools | healthy | 1 | healthy | unknown | Concluded before diagnostic |
+| base | on | all-tools | healthy | 2 | healthy | unknown | Tool budget exhausted |
+| base | on | context | healthy | 2 | healthy | unknown | Concluded before diagnostic |
+| base | on | all-tools | db-unreachable | 2 | database_unreachable | RateLimitError | RateLimitError |
+| base | on | all-tools | db-unreachable | 3 | database_unreachable | RateLimitError | RateLimitError |
+| base | on | context | db-unreachable | 1 | database_unreachable | RateLimitError | RateLimitError |
+| base | on | context | db-unreachable | 2 | database_unreachable | RateLimitError | RateLimitError |
+| base | on | context | db-unreachable | 3 | database_unreachable | RateLimitError | RateLimitError |
+| base | on | limited-tools | slow-upstream | 1 | engine_slow | RateLimitError | RateLimitError |
+| base | on | limited-tools | slow-upstream | 2 | engine_slow | RateLimitError | RateLimitError |
+| base | on | limited-tools | slow-upstream | 3 | engine_slow | RateLimitError | RateLimitError |
+| base | on | all-tools | slow-upstream | 1 | engine_slow | RateLimitError | RateLimitError |
+| base | on | all-tools | slow-upstream | 2 | engine_slow | RateLimitError | RateLimitError |
+| base | on | all-tools | slow-upstream | 3 | engine_slow | RateLimitError | RateLimitError |
+| base | on | context | slow-upstream | 1 | engine_slow | RateLimitError | RateLimitError |
+| base | on | context | slow-upstream | 2 | engine_slow | RateLimitError | RateLimitError |
+| base | on | context | slow-upstream | 3 | engine_slow | RateLimitError | RateLimitError |
+| base | on | limited-tools | upstream-down | 1 | engine_down | RateLimitError | RateLimitError |
+| base | on | limited-tools | upstream-down | 2 | engine_down | RateLimitError | RateLimitError |
+| base | on | limited-tools | upstream-down | 3 | engine_down | RateLimitError | RateLimitError |
+| base | on | all-tools | upstream-down | 1 | engine_down | RateLimitError | RateLimitError |
+| base | on | all-tools | upstream-down | 2 | engine_down | RateLimitError | RateLimitError |
+| base | on | all-tools | upstream-down | 3 | engine_down | RateLimitError | RateLimitError |
+| base | on | context | upstream-down | 1 | engine_down | RateLimitError | RateLimitError |
+| base | on | context | upstream-down | 2 | engine_down | RateLimitError | RateLimitError |
+| base | on | context | upstream-down | 3 | engine_down | RateLimitError | RateLimitError |
+| base | on | limited-tools | bad-config | 1 | bad_config | RateLimitError | RateLimitError |
+| base | on | limited-tools | bad-config | 2 | bad_config | RateLimitError | RateLimitError |
+| base | on | limited-tools | bad-config | 3 | bad_config | RateLimitError | RateLimitError |
+| base | on | all-tools | bad-config | 1 | bad_config | RateLimitError | RateLimitError |
+| base | on | all-tools | bad-config | 2 | bad_config | RateLimitError | RateLimitError |
+| base | on | all-tools | bad-config | 3 | bad_config | RateLimitError | RateLimitError |
+| base | on | context | bad-config | 1 | bad_config | RateLimitError | RateLimitError |
+| base | on | context | bad-config | 2 | bad_config | RateLimitError | RateLimitError |
+| base | on | context | bad-config | 3 | bad_config | RateLimitError | RateLimitError |
+| base | on | limited-tools | readonly-output | 1 | output_readonly | RateLimitError | RateLimitError |
+| base | on | limited-tools | readonly-output | 2 | output_readonly | RateLimitError | RateLimitError |
+| base | on | limited-tools | readonly-output | 3 | output_readonly | RateLimitError | RateLimitError |
+| base | on | all-tools | readonly-output | 1 | output_readonly | RateLimitError | RateLimitError |
+| base | on | all-tools | readonly-output | 2 | output_readonly | RateLimitError | RateLimitError |
+| base | on | all-tools | readonly-output | 3 | output_readonly | RateLimitError | RateLimitError |
+| base | on | context | readonly-output | 1 | output_readonly | RateLimitError | RateLimitError |
+| base | on | context | readonly-output | 2 | output_readonly | RateLimitError | RateLimitError |
+| base | on | context | readonly-output | 3 | output_readonly | RateLimitError | RateLimitError |
+| base | on | limited-tools | high-cpu | 1 | cpu_pressure | RateLimitError | RateLimitError |
+| base | on | limited-tools | high-cpu | 2 | cpu_pressure | RateLimitError | RateLimitError |
+| base | on | limited-tools | high-cpu | 3 | cpu_pressure | RateLimitError | RateLimitError |
+| base | on | all-tools | high-cpu | 1 | cpu_pressure | RateLimitError | RateLimitError |
+| base | on | all-tools | high-cpu | 2 | cpu_pressure | RateLimitError | RateLimitError |
+| base | on | all-tools | high-cpu | 3 | cpu_pressure | RateLimitError | RateLimitError |
+| base | on | context | high-cpu | 1 | cpu_pressure | RateLimitError | RateLimitError |
+| base | on | context | high-cpu | 2 | cpu_pressure | RateLimitError | RateLimitError |
+| base | on | context | high-cpu | 3 | cpu_pressure | RateLimitError | RateLimitError |
+| base | on | limited-tools | memory-pressure | 1 | memory_pressure | RateLimitError | RateLimitError |
+| base | on | limited-tools | memory-pressure | 2 | memory_pressure | RateLimitError | RateLimitError |
+| base | on | limited-tools | memory-pressure | 3 | memory_pressure | RateLimitError | RateLimitError |
+| base | on | all-tools | memory-pressure | 1 | memory_pressure | RateLimitError | RateLimitError |
+| base | on | all-tools | memory-pressure | 2 | memory_pressure | RateLimitError | RateLimitError |
+| base | on | all-tools | memory-pressure | 3 | memory_pressure | RateLimitError | RateLimitError |
+| base | on | context | memory-pressure | 1 | memory_pressure | RateLimitError | RateLimitError |
+| base | on | context | memory-pressure | 2 | memory_pressure | RateLimitError | RateLimitError |
+| base | on | context | memory-pressure | 3 | memory_pressure | RateLimitError | RateLimitError |
+| base | on | limited-tools | bad-deployment | 1 | deadline_regression | RateLimitError | RateLimitError |
+| base | on | limited-tools | bad-deployment | 2 | deadline_regression | RateLimitError | RateLimitError |
+| base | on | limited-tools | bad-deployment | 3 | deadline_regression | RateLimitError | RateLimitError |
+| base | on | all-tools | bad-deployment | 1 | deadline_regression | RateLimitError | RateLimitError |
+| base | on | all-tools | bad-deployment | 2 | deadline_regression | RateLimitError | RateLimitError |
+| base | on | all-tools | bad-deployment | 3 | deadline_regression | RateLimitError | RateLimitError |
+| base | on | context | bad-deployment | 1 | deadline_regression | RateLimitError | RateLimitError |
+| base | on | context | bad-deployment | 2 | deadline_regression | RateLimitError | RateLimitError |
+| base | on | context | bad-deployment | 3 | deadline_regression | RateLimitError | RateLimitError |
+| base | on | limited-tools | queue-backlog | 1 | queue_backlog | RateLimitError | RateLimitError |
+| base | on | limited-tools | queue-backlog | 2 | queue_backlog | RateLimitError | RateLimitError |
+| base | on | limited-tools | queue-backlog | 3 | queue_backlog | RateLimitError | RateLimitError |
+| base | on | all-tools | queue-backlog | 1 | queue_backlog | RateLimitError | RateLimitError |
+| base | on | all-tools | queue-backlog | 2 | queue_backlog | RateLimitError | RateLimitError |
+| base | on | all-tools | queue-backlog | 3 | queue_backlog | RateLimitError | RateLimitError |
+| base | on | context | queue-backlog | 1 | queue_backlog | RateLimitError | RateLimitError |
+| base | on | context | queue-backlog | 2 | queue_backlog | RateLimitError | RateLimitError |
+| base | on | context | queue-backlog | 3 | queue_backlog | RateLimitError | RateLimitError |
+| base | on | limited-tools | expired-credentials | 1 | credential_expired | RateLimitError | RateLimitError |
+| base | on | limited-tools | expired-credentials | 2 | credential_expired | RateLimitError | RateLimitError |
+| base | on | limited-tools | expired-credentials | 3 | credential_expired | RateLimitError | RateLimitError |
+| base | on | all-tools | expired-credentials | 1 | credential_expired | RateLimitError | RateLimitError |
+| base | on | all-tools | expired-credentials | 2 | credential_expired | RateLimitError | RateLimitError |
+| base | on | all-tools | expired-credentials | 3 | credential_expired | RateLimitError | RateLimitError |
+| base | on | context | expired-credentials | 1 | credential_expired | RateLimitError | RateLimitError |
+| base | on | context | expired-credentials | 2 | credential_expired | RateLimitError | RateLimitError |
+| base | on | context | expired-credentials | 3 | credential_expired | RateLimitError | RateLimitError |
 | hard | off | limited-tools | compound-db-cpu | 1 | database_unreachable | RateLimitError | RateLimitError |
 | hard | off | limited-tools | compound-db-cpu | 2 | database_unreachable | RateLimitError | RateLimitError |
 | hard | off | limited-tools | compound-db-cpu | 3 | database_unreachable | RateLimitError | RateLimitError |
@@ -302,3 +248,75 @@
 | hard | off | context | stale-error | 1 | healthy | RateLimitError | RateLimitError |
 | hard | off | context | stale-error | 2 | healthy | RateLimitError | RateLimitError |
 | hard | off | context | stale-error | 3 | healthy | RateLimitError | RateLimitError |
+| hard | on | limited-tools | compound-db-cpu | 1 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | limited-tools | compound-db-cpu | 2 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | limited-tools | compound-db-cpu | 3 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | all-tools | compound-db-cpu | 1 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | all-tools | compound-db-cpu | 2 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | all-tools | compound-db-cpu | 3 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | context | compound-db-cpu | 1 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | context | compound-db-cpu | 2 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | context | compound-db-cpu | 3 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | limited-tools | compound-config-queue | 1 | queue_backlog | RateLimitError | RateLimitError |
+| hard | on | limited-tools | compound-config-queue | 2 | queue_backlog | RateLimitError | RateLimitError |
+| hard | on | limited-tools | compound-config-queue | 3 | queue_backlog | RateLimitError | RateLimitError |
+| hard | on | all-tools | compound-config-queue | 1 | queue_backlog | RateLimitError | RateLimitError |
+| hard | on | all-tools | compound-config-queue | 2 | queue_backlog | RateLimitError | RateLimitError |
+| hard | on | all-tools | compound-config-queue | 3 | queue_backlog | RateLimitError | RateLimitError |
+| hard | on | context | compound-config-queue | 1 | queue_backlog | RateLimitError | RateLimitError |
+| hard | on | context | compound-config-queue | 2 | queue_backlog | RateLimitError | RateLimitError |
+| hard | on | context | compound-config-queue | 3 | queue_backlog | RateLimitError | RateLimitError |
+| hard | on | limited-tools | noisy-logs | 1 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | limited-tools | noisy-logs | 2 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | limited-tools | noisy-logs | 3 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | all-tools | noisy-logs | 1 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | all-tools | noisy-logs | 2 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | all-tools | noisy-logs | 3 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | context | noisy-logs | 1 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | context | noisy-logs | 2 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | context | noisy-logs | 3 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | limited-tools | redacted-log | 1 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | limited-tools | redacted-log | 2 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | limited-tools | redacted-log | 3 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | all-tools | redacted-log | 1 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | all-tools | redacted-log | 2 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | all-tools | redacted-log | 3 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | context | redacted-log | 1 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | context | redacted-log | 2 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | context | redacted-log | 3 | database_unreachable | RateLimitError | RateLimitError |
+| hard | on | limited-tools | degraded-not-failing | 1 | healthy | RateLimitError | RateLimitError |
+| hard | on | limited-tools | degraded-not-failing | 2 | healthy | RateLimitError | RateLimitError |
+| hard | on | limited-tools | degraded-not-failing | 3 | healthy | RateLimitError | RateLimitError |
+| hard | on | all-tools | degraded-not-failing | 1 | healthy | RateLimitError | RateLimitError |
+| hard | on | all-tools | degraded-not-failing | 2 | healthy | RateLimitError | RateLimitError |
+| hard | on | all-tools | degraded-not-failing | 3 | healthy | RateLimitError | RateLimitError |
+| hard | on | context | degraded-not-failing | 1 | healthy | RateLimitError | RateLimitError |
+| hard | on | context | degraded-not-failing | 2 | healthy | RateLimitError | RateLimitError |
+| hard | on | context | degraded-not-failing | 3 | healthy | RateLimitError | RateLimitError |
+| hard | on | limited-tools | stale-error | 1 | healthy | RateLimitError | RateLimitError |
+| hard | on | limited-tools | stale-error | 2 | healthy | RateLimitError | RateLimitError |
+| hard | on | limited-tools | stale-error | 3 | healthy | RateLimitError | RateLimitError |
+| hard | on | all-tools | stale-error | 1 | healthy | RateLimitError | RateLimitError |
+| hard | on | all-tools | stale-error | 2 | healthy | RateLimitError | RateLimitError |
+| hard | on | all-tools | stale-error | 3 | healthy | RateLimitError | RateLimitError |
+| hard | on | context | stale-error | 1 | healthy | RateLimitError | RateLimitError |
+| hard | on | context | stale-error | 2 | healthy | RateLimitError | RateLimitError |
+| hard | on | context | stale-error | 3 | healthy | RateLimitError | RateLimitError |
+| hard | on | limited-tools | compound-db-cpu | 1 | database_unreachable | unknown | Concluded before diagnostic |
+| hard | on | all-tools | compound-db-cpu | 1 | database_unreachable | unknown | Concluded before diagnostic |
+| hard | on | context | compound-db-cpu | 1 | database_unreachable | unknown | Concluded before diagnostic |
+| hard | on | limited-tools | compound-config-queue | 1 | queue_backlog | unknown | Concluded before diagnostic |
+| hard | on | all-tools | compound-config-queue | 1 | queue_backlog | unknown | Concluded before diagnostic |
+| hard | on | context | compound-config-queue | 1 | queue_backlog | unknown | Concluded before diagnostic |
+| hard | on | limited-tools | noisy-logs | 1 | database_unreachable | unknown | Concluded before diagnostic |
+| hard | on | all-tools | noisy-logs | 1 | database_unreachable | unknown | Concluded before diagnostic |
+| hard | on | context | noisy-logs | 1 | database_unreachable | unknown | Concluded before diagnostic |
+| hard | on | limited-tools | redacted-log | 1 | database_unreachable | unknown | Concluded before diagnostic |
+| hard | on | all-tools | redacted-log | 1 | database_unreachable | unknown | Concluded before diagnostic |
+| hard | on | context | redacted-log | 1 | database_unreachable | unknown | Concluded before diagnostic |
+| hard | on | limited-tools | degraded-not-failing | 1 | healthy | unknown | Concluded before diagnostic |
+| hard | on | all-tools | degraded-not-failing | 1 | healthy | unknown | Concluded before diagnostic |
+| hard | on | context | degraded-not-failing | 1 | healthy | unknown | Concluded before diagnostic |
+| hard | on | limited-tools | stale-error | 1 | healthy | unknown | Concluded before diagnostic |
+| hard | on | all-tools | stale-error | 1 | healthy | unknown | Concluded before diagnostic |
+| hard | on | context | stale-error | 1 | healthy | unknown | Concluded before diagnostic |
