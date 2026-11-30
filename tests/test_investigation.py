@@ -52,6 +52,40 @@ class Investigations(unittest.TestCase):
             )
             self.assertEqual((result["tool_calls"], result["tokens"]), (3, 100))
 
+    def test_diagnostic_first_gathers_evidence_before_verification(self):
+        self.http.get.return_value.json.side_effect = [
+            self.logs,
+            {"reachable": False},
+            {"reachable": False},
+        ]
+        self.calls.side_effect = [self.first, self.final]
+        result = investigate(
+            self.http, self.model, "mock", "abc", diagnostic_first=True
+        )
+        self.assertEqual(result["root_cause"], "database_unreachable")
+        self.assertEqual(result["tool_calls"], 3)
+        self.assertEqual(result["tokens"], 100)
+        prompt = self.calls.call_args_list[0].kwargs["messages"][0]["content"]
+        self.assertIn("DiagnosticDecision", prompt)
+        self.assertNotIn("get_recent_logs", prompt)
+
+    def test_diagnostic_first_rejects_early_conclusions_and_invalid_tools(self):
+        for decision in (
+            self.final,
+            reply(tool="get_recent_logs"),
+            reply(tool="check_dependency", arguments={"name": "external"}),
+        ):
+            with self.subTest(decision=decision):
+                self.http.get.reset_mock()
+                self.http.get.return_value.json.side_effect = [self.logs]
+                self.calls.side_effect = [decision]
+                result = investigate(
+                    self.http, self.model, "mock", "abc", diagnostic_first=True
+                )
+                self.assertEqual(result["root_cause"], "unknown")
+                self.assertEqual(result["tool_calls"], 1)
+                self.http.get.assert_called_once()
+
     def test_injection(self):
         result = self.run_case([self.logs], [reply(tool="restore_config")])
         self.assertEqual(result["root_cause"], "unknown")
@@ -122,6 +156,7 @@ class Workload(unittest.TestCase):
                 if cause in PROBES:
                     name, args, predicate = PROBES[cause]
                     self.assertTrue(predicate(observe(http, name, args)))
+
 
 class Boundaries(unittest.TestCase):
     def test_budget(self):

@@ -72,7 +72,16 @@ def main():
     parser.add_argument("--suite", choices=("base", "hard", "all"), default="base")
     parser.add_argument("--trials", type=int, default=3)
     parser.add_argument("--gate", choices=("on", "off"), default="on")
+    parser.add_argument(
+        "--compare-diagnostic-first",
+        action="store_true",
+        help="Run paired all-tools compact-context profiles on the same snapshots",
+    )
     args = parser.parse_args()
+    if args.compare_diagnostic_first and args.with_memory:
+        parser.error(
+            "--compare-diagnostic-first and --with-memory use different profiles"
+        )
     if args.trials < 1:
         parser.error("--trials must be positive")
     suites = {"base": CASES, "hard": HARD_CASES}
@@ -98,11 +107,19 @@ def main():
                 and row.get("gate") == args.gate
             ):
                 saved.setdefault(row["case"], {})[row["profile"], row["trial"]] = row
-    required = {"limited-tools", "all-tools", "context"}
+    profiles = [
+        ("limited-tools", False, False),
+        ("all-tools", False, False),
+        ("context", True, False),
+    ]
+    if args.compare_diagnostic_first:
+        profiles = [("context", True, False), ("context-diagnostic-first", True, False)]
     if args.with_memory:
-        required.add("memory")
+        profiles.append(("memory", True, True))
     required = {
-        (profile, trial) for profile in required for trial in range(1, args.trials + 1)
+        (profile, trial)
+        for profile, _, _ in profiles
+        for trial in range(1, args.trials + 1)
     }
     with args.output.open("x") as out:
         for suite, fault, truth in cases:
@@ -154,13 +171,6 @@ def main():
                         }
                     return values[name, json.dumps(params, sort_keys=True)]
 
-                profiles = [
-                    ("limited-tools", False, False),
-                    ("all-tools", False, False),
-                    ("context", True, False),
-                ]
-                if args.with_memory:
-                    profiles.append(("memory", True, True))
                 for (profile, context, memory), trial in (
                     (p, t) for p in profiles for t in range(1, args.trials + 1)
                 ):
@@ -188,6 +198,7 @@ def main():
                                     else None
                                 ),
                                 context=context,
+                                diagnostic_first=profile == "context-diagnostic-first",
                                 require_log_component=args.gate == "on",
                                 memory=retrieve if memory else None,
                             )

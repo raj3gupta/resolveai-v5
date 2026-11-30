@@ -93,8 +93,8 @@ def render(rows: list[dict]) -> tuple[str, str]:
                 + " |"
             )
     stats = [
-        "| Suite | Gate | Profile | Model | Correct / scored | Accuracy | 95% Wilson | Errors | Mean tokens | P95 tokens | Mean calls | Mean latency (ms) |",
-        "|---|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|",
+        "| Suite | Gate | Profile | Model | Correct / scored | Accuracy | 95% Wilson | Errors | Mean tokens | P95 tokens | Mean calls | Follow-up attempted / scored | Mean latency (ms) |",
+        "|---|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|",
     ]
     agreement = [
         "| Suite | Gate | Profile | Model | Case | Most common result | Agreement |",
@@ -131,6 +131,11 @@ def render(rows: list[dict]) -> tuple[str, str]:
                     average("tokens"),
                     str(tokens[ceil(0.95 * len(tokens)) - 1]) if tokens else "—",
                     average("tool_calls"),
+                    (
+                        f"{sum(r['tool_calls'] > 1 for r in valid if 'tool_calls' in r)}/{len(valid)}"
+                        if valid and all("tool_calls" in r for r in valid)
+                        else "—"
+                    ),
                     average("latency_ms"),
                 )
             )
